@@ -1,0 +1,547 @@
+{
+  "photographs": [
+    {
+      "title": "The Long Way Home",
+      "subtitle": "Bill driving, everyone else asleep",
+      "date": "2004-07",
+      "location": "Coast road, County Clare",
+      "description": "He insisted the long way was quicker. It was not, and nobody minded. We stopped twice for ice cream and once because Rosa thought she saw a seal.",
+      "primaryImageUrl": "/archive/sunset-road-trip.jpg",
+      "alt": "Family on a sunset road trip with a vintage car",
+      "tags": [
+        "Travelling",
+        "Summer"
+      ],
+      "videoUrl": "",
+      "gallery": [
+        {
+          "url": "/archive/sunset-road-trip.jpg",
+          "alt": "test detail 1"
+        },
+        {
+          "url": "/archive/five-in-a-row.jpg",
+          "alt": "test detail 2"
+        },
+        {
+          "url": "/archive/running-into-the-sea.jpg",
+          "alt": "test detail 3"
+        },
+        {
+          "url": "/archive/the-photo-album.jpg",
+          "alt": "test detail 4"
+        },
+        {
+          "url": "/archive/rome-on-foot.jpg",
+          "alt": "test detail 5"
+        },
+        {
+          "url": "/archive/the-long-table.jpg",
+          "alt": "test detail 6"
+        },
+        {
+          "url": "/archive/the-early-flight.jpg",
+          "alt": "test detail 7"
+        },
+        {
+          "url": "/archive/grandad-in-the-park.jpg",
+          "alt": "test detail 8"
+        },
+        {
+          "url": "/archive/harbour-at-dusk.jpg",
+          "alt": "test detail 9"
+        },
+        {
+          "url": "/archive/supper-outside.jpg",
+          "alt": "test detail 10"
+        },
+        {
+          "url": "/archive/the-mountain-village.jpg",
+          "alt": "test detail 11"
+        },
+        {
+          "url": "/archive/too-many-cooks.jpg",
+          "alt": "test detail 12"
+        }
+      ]
+    },
+    {
+      "title": "All Five of Us",
+      "subtitle": "The only year we managed a photograph together",
+      "date": "2011-12",
+      "location": "Nora and Bill’s, Bristol",
+      "description": "Kit set the timer and ran. You can see him arriving at the edge of the frame, which is why everyone is laughing.",
+      "primaryImageUrl": "/archive/five-in-a-row.jpg",
+      "alt": "Multigenerational family lying down and smiling together",
+      "tags": [
+        "Family bonding",
+        "Christmas"
+      ],
+      "videoUrl": "",
+      "gallery": [
+        {
+          "url": "/archive/g-on-the-sofa.jpg",
+          "alt": "Two grandmothers and two granddaughters together on a sofa"
+        }
+      ]
+    },
+    {
+      "title": "First One In",
+      "subtitle": "Elsie, eight, entirely unafraid",
+      "date": "2009-08",
+      "location": "Praia da Rocha, Portugal",
+      "description": "She went straight in without checking the temperature. The rest of us stood at the edge discussing it for another ten minutes.",
+      "primaryImageUrl": "/archive/running-into-the-sea.jpg",
+      "alt": "Family running into the ocean on a sunny beach day",
+      "tags": [
+        "Travelling",
+        "Seaside"
+      ],
+      "videoUrl": "",
+      "gallery": [
+        {
+          "url": "/archive/g-sandcastles.jpg",
+          "alt": "Family playing on a sandy beach on a summer day"
+        },
+        {
+          "url": "/archive/g-five-on-the-sand.jpg",
+          "alt": "Family of five on a sunny beach in Portugal"
+        }
+      ]
+    },
+    {
+      "title": "Nora’s Albums",
+      "subtitle": "Sunday afternoon, going through the boxes",
+      "date": "2018-03",
+      "location": "The front room, Bristol",
+      "description": "She kept forty years in shoeboxes under the stairs and could find any single photograph in under a minute. This archive is really just her boxes, opened.",
+      "primaryImageUrl": "/archive/the-photo-album.jpg",
+      "alt": "Grandparents and grandchildren reading a photo album on the couch",
+      "tags": [
+        "Family bonding",
+        "Nora"
+      ],
+      "videoUrl": "",
+      "gallery": []
+    },
+    {
+      "title": "Rome, With Everything We Owned",
+      "subtitle": "Two suitcases, one pushchair, four flights of stairs",
+      "date": "2016-05",
+      "location": "Trastevere, Rome",
+      "description": "The apartment was on the fourth floor with no lift. We laughed about it later — considerably later.",
+      "primaryImageUrl": "/archive/rome-on-foot.jpg",
+      "alt": "Travellers with luggage and a stroller on a Rome street",
+      "tags": [
+        "Travelling",
+        "Italy"
+      ],
+      "videoUrl": "",
+      "gallery": [
+        {
+          "url": "/archive/g-airport-corridor.jpg",
+          "alt": "Mother and daughter with a suitcase in an airport corridor"
+        }
+      ]
+    },
+    {
+      "title": "The Long Table",
+      "subtitle": "Everyone home at once, which almost never happened",
+      "date": "2019-10",
+      "location": "The kitchen, Bristol",
+      "description": "Bill brought the extra leaf up from the cellar. It had not been used since Marta’s wedding and still had confetti in the hinge.",
+      "primaryImageUrl": "/archive/the-long-table.jpg",
+      "alt": "Multi-generational family at dinner in a warm kitchen",
+      "tags": [
+        "Family bonding",
+        "Gathering"
+      ],
+      "videoUrl": "",
+      "gallery": [
+        {
+          "url": "/archive/g-the-toast.jpg",
+          "alt": "Family dinner with a toast, adults and children together"
+        }
+      ]
+    },
+    {
+      "title": "The Six A.M. Flight",
+      "subtitle": "Marta and Elsie, still half asleep",
+      "date": "2013-04",
+      "location": "Bristol Airport",
+      "description": "Nobody spoke until the second coffee. Elsie carried her own bag the entire way and would not be helped with it.",
+      "primaryImageUrl": "/archive/the-early-flight.jpg",
+      "alt": "Mother and daughter walking with luggage outside an airport",
+      "tags": [
+        "Travelling",
+        "Departures"
+      ],
+      "videoUrl": "",
+      "gallery": [
+        {
+          "url": "/archive/g-packing-up.jpg",
+          "alt": "Father packing a suitcase with his young daughters"
+        }
+      ]
+    },
+    {
+      "title": "Grandad’s Bench",
+      "subtitle": "The same bench, most Saturdays, for years",
+      "date": "2015-06",
+      "location": "Ashton Court, Bristol",
+      "description": "He fed the ducks a scientifically incorrect amount of bread and taught all three of them to whistle through a blade of grass.",
+      "primaryImageUrl": "/archive/grandad-in-the-park.jpg",
+      "alt": "Grandfather with his grandchildren in a lush park",
+      "tags": [
+        "Family bonding",
+        "Bill"
+      ],
+      "videoUrl": "",
+      "gallery": []
+    },
+    {
+      "title": "Last Light on the Harbour",
+      "subtitle": "Walking back for supper the slow way",
+      "date": "2021-09",
+      "location": "Cornwall",
+      "description": "The light went orange, then pink, then it was gone — and we were still a mile from the cottage.",
+      "primaryImageUrl": "/archive/harbour-at-dusk.jpg",
+      "alt": "Silhouette of a family walking by a harbour at sunset",
+      "tags": [
+        "Travelling",
+        "Cornwall"
+      ],
+      "videoUrl": "",
+      "gallery": []
+    },
+    {
+      "title": "Supper Outside",
+      "subtitle": "The first warm evening of the year",
+      "date": "2022-06",
+      "location": "The garden, Bristol",
+      "description": "We carried the whole table out at six and did not go back in until it was properly dark and someone found the candles.",
+      "primaryImageUrl": "/archive/supper-outside.jpg",
+      "alt": "Family at dinner outdoors with candles on a summer evening",
+      "tags": [
+        "Family bonding",
+        "Summer"
+      ],
+      "videoUrl": "",
+      "gallery": [
+        {
+          "url": "/archive/g-lunch-outdoors.jpg",
+          "alt": "Family sharing a meal together outdoors"
+        }
+      ]
+    },
+    {
+      "title": "The Village Above the Cloud",
+      "subtitle": "Tomas, Marta and Rosa on the last stretch",
+      "date": "2017-08",
+      "location": "Dolomites, Italy",
+      "description": "We climbed out of the fog around eleven and the whole valley was underneath us. Rosa said it looked like the sea, and it did.",
+      "primaryImageUrl": "/archive/the-mountain-village.jpg",
+      "alt": "Parents walking with their daughter through a mountain village",
+      "tags": [
+        "Travelling",
+        "Mountains"
+      ],
+      "videoUrl": "",
+      "gallery": []
+    },
+    {
+      "title": "Too Many Cooks",
+      "subtitle": "Nora supervising, nobody listening",
+      "date": "2020-11",
+      "location": "The kitchen, Bristol",
+      "description": "Three generations and one recipe card, which by then was more of a suggestion than a set of instructions.",
+      "primaryImageUrl": "/archive/too-many-cooks.jpg",
+      "alt": "Grandchildren and grandparents cooking together in a kitchen",
+      "tags": [
+        "Family bonding",
+        "Cooking"
+      ],
+      "videoUrl": "",
+      "gallery": [
+        {
+          "url": "/archive/g-in-the-kitchen.jpg",
+          "alt": "Grandparents cooking with their grandchildren"
+        }
+      ]
+    },
+    {
+      "title": "The Warm Coast",
+      "subtitle": "Two weeks with nothing planned",
+      "date": "2023-02",
+      "location": "Da Nang, Vietnam",
+      "description": "The furthest we ever went together, and the trip nobody wanted to come home from.",
+      "primaryImageUrl": "/archive/the-warm-coast.jpg",
+      "alt": "Family together on a beach in Vietnam",
+      "tags": [
+        "Travelling",
+        "Vietnam"
+      ],
+      "videoUrl": "",
+      "gallery": [
+        {
+          "url": "/archive/g-learning-to-surf.jpg",
+          "alt": "Family surfing on a beach in Portugal"
+        }
+      ]
+    },
+    {
+      "title": "Pasta and Whatever Was Open",
+      "subtitle": "The night the power went out",
+      "date": "2015-01",
+      "location": "Bristol",
+      "description": "The storm took the electricity at seven. We cooked on the camping stove and ate by torchlight, and the children still talk about it.",
+      "primaryImageUrl": "/archive/pasta-and-wine.jpg",
+      "alt": "Family gathering over dinner with wine and pasta",
+      "tags": [
+        "Family bonding",
+        "Winter"
+      ],
+      "videoUrl": "",
+      "gallery": []
+    },
+    {
+      "title": "The View From Up There",
+      "subtitle": "Worth every one of the four hundred steps",
+      "date": "2019-07",
+      "location": "Lisbon, Portugal",
+      "description": "Kit counted the steps on the way up and lost his place twice. The number four hundred is therefore approximate and disputed.",
+      "primaryImageUrl": "/archive/the-view-from-up-there.jpg",
+      "alt": "Family of four looking out over a beach and city skyline",
+      "tags": [
+        "Travelling",
+        "Portugal"
+      ],
+      "videoUrl": "",
+      "gallery": []
+    },
+    {
+      "title": "Learning Chess",
+      "subtitle": "Bill teaching, badly, on purpose",
+      "date": "2016-02",
+      "location": "The front room, Bristol",
+      "description": "He let them win for two years and then stopped, without announcing it. Rosa noticed first.",
+      "primaryImageUrl": "/archive/learning-chess.jpg",
+      "alt": "Grandparents teaching their grandchildren to play chess",
+      "tags": [
+        "Family bonding",
+        "Bill"
+      ],
+      "videoUrl": "",
+      "gallery": []
+    },
+    {
+      "title": "The Evening Boat",
+      "subtitle": "Marta and Rosa, going nowhere in particular",
+      "date": "2020-08",
+      "location": "Lake Windermere",
+      "description": "They took the last boat of the day because it was cheaper, and got the whole lake to themselves.",
+      "primaryImageUrl": "/archive/the-evening-boat.jpg",
+      "alt": "Mother and daughter on a boat ride at sunset",
+      "tags": [
+        "Travelling",
+        "Water"
+      ],
+      "videoUrl": "",
+      "gallery": []
+    },
+    {
+      "title": "The Good Plates",
+      "subtitle": "Brought out roughly once a year",
+      "date": "2014-12",
+      "location": "Bristol",
+      "description": "Nora’s mother’s plates, counted in and counted out again. One went missing in 2009 and was never mentioned.",
+      "primaryImageUrl": "/archive/the-good-plates.jpg",
+      "alt": "Family celebrating with a festive holiday meal indoors",
+      "tags": [
+        "Family bonding",
+        "Christmas"
+      ],
+      "videoUrl": "",
+      "gallery": []
+    },
+    {
+      "title": "Crossing in Paris",
+      "subtitle": "Late for absolutely everything",
+      "date": "2018-04",
+      "location": "Paris, France",
+      "description": "Three days, no itinerary, and a running argument about whether the museum was worth queueing for. It was.",
+      "primaryImageUrl": "/archive/crossing-in-paris.jpg",
+      "alt": "Family crossing a street in Paris on a sunny day",
+      "tags": [
+        "Travelling",
+        "France"
+      ],
+      "videoUrl": "",
+      "gallery": []
+    },
+    {
+      "title": "The Garden Year",
+      "subtitle": "The summer nobody went anywhere",
+      "date": "2020-06",
+      "location": "The garden, Bristol",
+      "description": "We could not leave, so the garden became everywhere. A paddling pool, a tent, and by August a fairly serious vegetable patch.",
+      "primaryImageUrl": "/archive/the-garden-year.jpg",
+      "alt": "Family playing together in a lush garden",
+      "tags": [
+        "Family bonding",
+        "Home"
+      ],
+      "videoUrl": "",
+      "gallery": []
+    },
+    {
+      "title": "Carried Home",
+      "subtitle": "Kit, asleep before the end of the street",
+      "date": "2012-09",
+      "location": "Bristol",
+      "description": "He made it almost to the corner. Tomas carried him the last half mile and would not admit his arm hurt.",
+      "primaryImageUrl": "/archive/carried-home.jpg",
+      "alt": "Family walking in the city, father giving a piggyback ride",
+      "tags": [
+        "Family bonding",
+        "Kit"
+      ],
+      "videoUrl": "",
+      "gallery": []
+    },
+    {
+      "title": "The Veranda",
+      "subtitle": "Four generations, one afternoon",
+      "date": "2024-07",
+      "location": "Somerset",
+      "description": "Nora’s ninetieth. She sat in the middle and let everyone come to her, which was exactly right.",
+      "primaryImageUrl": "/archive/the-veranda.jpg",
+      "alt": "Multi-generational family on a sunlit veranda",
+      "tags": [
+        "Family bonding",
+        "Nora"
+      ],
+      "videoUrl": "",
+      "gallery": []
+    },
+    {
+      "title": "Across the Water",
+      "subtitle": "The ferry, twice a day, both directions",
+      "date": "2023-05",
+      "location": "Istanbul, Türkiye",
+      "description": "We rode it back and forth four times in one afternoon because it cost almost nothing and the tea was good.",
+      "primaryImageUrl": "/archive/across-the-water.jpg",
+      "alt": "Family on a ferry crossing the Bosphorus in Istanbul",
+      "tags": [
+        "Travelling",
+        "Türkiye"
+      ],
+      "videoUrl": "",
+      "gallery": []
+    },
+    {
+      "title": "Goodnight",
+      "subtitle": "Rosa, refusing to go in",
+      "date": "2010-08",
+      "location": "Devon",
+      "description": "She wanted five more minutes every night for eleven nights, and got them every time.",
+      "primaryImageUrl": "/archive/goodnight-kiss.jpg",
+      "alt": "Mother kissing her young daughter at sunset",
+      "tags": [
+        "Family bonding",
+        "Rosa"
+      ],
+      "videoUrl": "",
+      "gallery": []
+    },
+    {
+      "title": "The Yellow Suitcase",
+      "subtitle": "Packed a week early, unpacked, packed again",
+      "date": "2011-03",
+      "location": "Bristol",
+      "description": "It held three jumpers, a torch, and no socks whatsoever. We found that out at the other end.",
+      "primaryImageUrl": "/archive/the-yellow-suitcase.jpg",
+      "alt": "A girl packing a bright yellow suitcase for a trip",
+      "tags": [
+        "Travelling",
+        "Elsie"
+      ],
+      "videoUrl": "",
+      "gallery": []
+    },
+    {
+      "title": "The Campfire",
+      "subtitle": "Somebody’s idea of a shortcut, three hours earlier",
+      "date": "2015-08",
+      "location": "Brecon Beacons, Wales",
+      "description": "We arrived at the site in the dark and put the tent up by headlamp. By the time the fire caught, none of it mattered.",
+      "primaryImageUrl": "/archive/the-campfire.jpg",
+      "alt": "Family together around a campfire in a forest",
+      "tags": [
+        "Travelling",
+        "Camping"
+      ],
+      "videoUrl": "",
+      "gallery": []
+    },
+    {
+      "title": "The Green Street",
+      "subtitle": "Walking off an enormous lunch",
+      "date": "2023-02",
+      "location": "Hội An, Vietnam",
+      "description": "Every building on this street was a different colour and Elsie photographed all of them. We still have the set.",
+      "primaryImageUrl": "/archive/the-tree-lined-street.jpg",
+      "alt": "Family walking a tree-lined street in Vietnam",
+      "tags": [
+        "Travelling",
+        "Vietnam"
+      ],
+      "videoUrl": "",
+      "gallery": []
+    },
+    {
+      "title": "Breakfast at Camp",
+      "subtitle": "Eggs, slightly burnt, universally praised",
+      "date": "2016-07",
+      "location": "Pembrokeshire, Wales",
+      "description": "Marta cooked for six on one gas ring. Nobody has ever been more grateful for a fried egg.",
+      "primaryImageUrl": "/archive/breakfast-at-camp.jpg",
+      "alt": "Mother serving food to her children at a campsite",
+      "tags": [
+        "Travelling",
+        "Camping"
+      ],
+      "videoUrl": "",
+      "gallery": []
+    },
+    {
+      "title": "The Van",
+      "subtitle": "Bought in April, broken by June, loved throughout",
+      "date": "2021-06",
+      "location": "Lithuania",
+      "description": "It did four countries and one catastrophic head gasket. Bill said it owed us nothing.",
+      "primaryImageUrl": "/archive/the-campervan.jpg",
+      "alt": "Family by the campfire beside their campervan in Lithuania",
+      "tags": [
+        "Travelling",
+        "The Van"
+      ],
+      "videoUrl": "",
+      "gallery": []
+    },
+    {
+      "title": "The Hillside",
+      "subtitle": "All the cousins, one tent, no supervision",
+      "date": "2025-08",
+      "location": "Snowdonia, Wales",
+      "description": "The most recent page in the album. They pitched it themselves, badly, and refused all offers of help.",
+      "primaryImageUrl": "/archive/the-hillside.jpg",
+      "alt": "Children playing by a tent on a grassy hillside below mountains",
+      "tags": [
+        "Travelling",
+        "Cousins"
+      ],
+      "videoUrl": "",
+      "gallery": []
+    }
+  ]
+}

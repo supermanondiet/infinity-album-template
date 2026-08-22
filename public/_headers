@@ -1,0 +1,54 @@
+# How long a browser may keep each kind of thing.
+#
+# Cloudflare Pages serves everything with max-age=0 unless told otherwise, which
+# meant a family member coming back to the album revalidated every photograph on
+# every visit — thirty-odd conditional requests before anything could be drawn,
+# on whatever connection they happened to be on. The photographs had not changed.
+# They almost never have.
+#
+# Syntax: a path pattern, then its headers indented beneath it. First match wins,
+# so the specific paths come before the general ones.
+
+# Hashed filenames. The name changes when the contents do, so these can be kept
+# for as long as a browser is willing to keep anything.
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Never change, and are not hashed only because they did not need to be.
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/textures/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# The photographs.
+#
+# These are NOT hashed — a filename is whatever the owner uploaded — and the
+# handbook tells them to fix a broken frame by uploading the picture again under
+# the same name. So a long max-age would mean an owner correcting a photograph
+# and being shown the old one for a week, with no way to explain it and every
+# reason to think the album was broken.
+#
+# An hour of hard cache, then a week during which the stale copy is shown
+# instantly while a fresh one is fetched behind it. Repeat visits are immediate;
+# a correction is live within the hour and never leaves anyone looking at a
+# blank frame while it lands.
+/archive/*
+  Cache-Control: public, max-age=3600, stale-while-revalidate=604800
+
+# The album itself. Edited through a form, and the whole promise made to the
+# owner is "save, make a cup of tea, refresh" — so this one is always checked.
+# It is two small JSON files; there is nothing to save by caching them.
+/content/*
+  Cache-Control: public, max-age=0, must-revalidate
+
+# The editor is not part of the album and should never turn up in a search
+# result next to it. The page already carries a robots meta tag; this covers the
+# crawlers that read the header and not the document.
+/admin/*
+  X-Robots-Tag: noindex
+  Cache-Control: public, max-age=0, must-revalidate
+
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin

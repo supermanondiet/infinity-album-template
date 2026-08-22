@@ -1,0 +1,34 @@
+{
+  "name": "infinity-album",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "//": "Cloudflare Pages still defaults to Node 18.17.1, which is below what @vitejs/plugin-react (>=20.19) and sharp (>=20.9) will run on — the build fails outright. .node-version in the repo root is what fixes it, so a new album deploys without anyone having to know that.",
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "scripts": {
+    "dev": "npm run thumbnails && vite",
+    "build": "npm run preflight && npm run thumbnails && tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "preflight": "node scripts/preflight.mjs",
+    "thumbnails": "node scripts/thumbnails.mjs"
+  },
+  "dependencies": {
+    "framer-motion": "^12.23.26",
+    "react": "^19.2.3",
+    "react-dom": "^19.2.3"
+  },
+  "devDependencies": {
+    "@types/node": "^22.14.0",
+    "@types/react": "^19.2.18",
+    "@types/react-dom": "^19.2.4",
+    "@vitejs/plugin-react": "^5.0.0",
+    "autoprefixer": "^10.5.4",
+    "postcss": "^8.5.26",
+    "sharp": "^0.35.3",
+    "tailwindcss": "^3.4.19",
+    "typescript": "~5.8.2",
+    "vite": "^6.2.0"
+  }
+}

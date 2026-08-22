@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- The editor is not part of the album and should never turn up in a search
+         result next to it. -->
+    <meta name="robots" content="noindex" />
+    <title>Edit the album</title>
+  </head>
+  <body>
+    <!--
+      Pinned, deliberately.
+
+      This is the one script on the site loaded from somebody else's server, and
+      it is the script that can write to the repository. Floating on @latest
+      means the editor the owner opens on a Sunday afternoon is whatever was
+      published that week — including the release that changes a widget, or
+      breaks against this config. Raise the number when you have opened the
+      editor yourself and clicked through an edit.
+
+      No type="module", and no stylesheet link: the styles are inside the bundle.
+    -->
+    <script src="https://unpkg.com/@sveltia/cms@0.191.1/dist/sveltia-cms.js"></script>
+  </body>
+</html>

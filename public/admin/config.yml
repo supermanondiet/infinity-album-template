@@ -1,0 +1,312 @@
+# The album's editor.
+#
+# Everything the owner can change is described here, and everything they cannot
+# break is a limit written here. The guardrails are not decoration: each one
+# corresponds to something in the layout that has a real floor or ceiling, noted
+# against the field it constrains.
+#
+# --- SET THESE THREE PER CLIENT -----------------------------------------------
+#   backend.repo      the client's own GitHub repository
+#   backend.base_url  the shared OAuth worker (same for every client)
+#   site_url          the client's live domain
+# ------------------------------------------------------------------------------
+
+backend:
+  name: github
+  repo: OWNER/REPO
+  branch: main
+  # One Cloudflare Worker, deployed once on your account, shared by every album
+  # you sell. The client's domain goes in its ALLOWED_DOMAINS. Without this the
+  # editor falls back to asking for a personal access token, which is not
+  # something to put in front of somebody who does not write software.
+  base_url: https://sveltia-cms-auth.YOUR-SUBDOMAIN.workers.dev
+
+site_url: https://example.com
+display_url: https://example.com
+
+# Uploads land beside the photographs already in the repository. The build makes
+# the phone-sized copies; nothing here needs to know about them.
+media_folder: public/archive
+public_folder: /archive
+
+# Edits are committed straight to the branch the site builds from. There is no
+# review step, because there is nobody else to review them — the owner is the
+# only editor, and a draft state they cannot publish out of is just a way to
+# lose an afternoon's work.
+publish_mode: simple
+
+collections:
+  # ---------------------------------------------------------------------------
+  - name: album
+    label: Photographs
+    files:
+      - name: photographs
+        label: The album
+        file: public/content/album.json
+        format: json
+        description: >
+          Every photograph in the album, in order. Drag to reorder — the plate
+          numbers on the frames follow the order here, so they always run
+          straight from 001 with no gaps.
+        fields:
+          - name: photographs
+            label: Photographs
+            label_singular: Photograph
+            widget: list
+            # Seven is where the wall stops being able to keep two copies of the
+            # same photograph off neighbouring frames; below it the album reads
+            # as a repeating tile. A hundred and fifty is where the timeline —
+            # which mounts every card at once — and the opening lattice search
+            # start costing real time on a mid-range phone.
+            min: 7
+            max: 150
+            summary: '{{fields.title}} — {{fields.date}}'
+            collapsed: true
+            fields:
+              - name: primaryImageUrl
+                label: Photograph
+                widget: image
+                required: true
+                hint: >
+                  A JPEG or PNG. Landscape suits it best — a tall photograph
+                  hangs correctly on the wall, but loses its top and bottom when
+                  opened. Straight off a phone is fine; the size is sorted out
+                  for you.
+                media_library:
+                  config:
+                    # The build resizes everything anyway — see
+                    # scripts/thumbnails.mjs, which is what the site actually
+                    # serves — so this ceiling is about what is worth committing
+                    # to the repository forever, not about what the album can
+                    # cope with.
+                    max_file_size: 8000000
+
+              - name: alt
+                label: What is in the photograph
+                widget: string
+                required: true
+                hint: >
+                  Describe the picture for someone who cannot see it — "four
+                  children on a sea wall", not "a lovely afternoon". This is read
+                  aloud by screen readers and shown if the image fails to load.
+
+              - name: title
+                label: Title
+                widget: string
+                required: true
+                pattern: ['^.{1,42}$', 'Please keep the title to 42 characters or fewer.']
+                hint: Shown under the frame on the wall. Short titles set best.
+
+              - name: subtitle
+                label: Caption
+                widget: string
+                required: true
+                # The frame is a fixed box: infiniteField.ts budgets about two
+                # lines under the photograph. Longer captions push out of it.
+                pattern: ['^.{1,68}$', 'Please keep the caption to 68 characters or fewer.']
+                hint: The line under the title, on the wall and in the record.
+
+              - name: date
+                label: When
+                widget: datetime
+                required: true
+                format: 'YYYY-MM'
+                date_format: 'MMMM YYYY'
+                time_format: false
+                hint: >
+                  Decides which year the photograph files under in the timeline.
+                  The month orders it within that year.
+
+              - name: location
+                label: Where
+                widget: string
+                required: false
+
+              - name: description
+                label: The story
+                widget: text
+                required: false
+                hint: The paragraph shown when the photograph is opened.
+
+              - name: tags
+                label: Tags
+                widget: list
+                required: false
+                hint: >
+                  Shown on the record when the photograph is opened. The first is
+                  set large; any others follow it on one line. Two or three set
+                  best.
+
+              - name: videoUrl
+                label: Film (optional)
+                widget: string
+                required: false
+                pattern:
+                  - '^$|(youtube\.com|youtu\.be|vimeo\.com)'
+                  - 'Please paste a YouTube or Vimeo link, or leave this empty.'
+                hint: >
+                  Paste a YouTube or Vimeo link and the film plays in place of
+                  the photograph when this record is opened. The photograph above
+                  is still needed — it is what hangs on the wall.
+
+              - name: gallery
+                label: Extra details
+                label_singular: Detail
+                widget: list
+                required: false
+                # No limit, deliberately.
+                #
+                # This was capped at two, and the cap claimed the record only had
+                # room for that many. It never did — the grid that draws them is
+                # two columns over the whole list and would always have drawn
+                # twenty. What the number was really rationing was weight, and
+                # that is now handled by lazy loading in the record, where it
+                # holds however many there are.
+                #
+                # So there is nothing left to enforce, and the hint below gives
+                # advice instead. Which is the right shape for it: how many
+                # photographs belong in a record is the owner's judgement about
+                # their own family, not something this file knows better.
+                hint: >
+                  More photographs from the same occasion, shown underneath the
+                  story when this record is opened. Add as many as you like —
+                  they load as you scroll down, so a long set does not make the
+                  record slow to open. Two or three is what the page was laid out
+                  for, and reads best.
+                summary: '{{fields.alt}}'
+                fields:
+                  - { name: url, label: Image, widget: image, required: true }
+                  - name: alt
+                    label: What is in it
+                    widget: string
+                    required: false
+                    hint: Leave empty to reuse the main photograph's description.
+
+  # ---------------------------------------------------------------------------
+  - name: site
+    label: Words and titles
+    files:
+      - name: site
+        label: Site
+        file: public/content/site.json
+        format: json
+        description: >
+          The wording used around the album. Nothing here changes the
+          photographs. The year range is worked out from the photographs
+          themselves and cannot be typed in — it can never go stale that way.
+        fields:
+          - name: siteName
+            label: Album name
+            widget: string
+            required: true
+            hint: Top left of the screen, the browser tab, and shared links.
+
+          - name: shortName
+            label: Opening title
+            widget: string
+            required: true
+            hint: >
+              The large title on the opening screen, set one letter at a time.
+              Two or three words at most.
+
+          - name: tagline
+            label: Tagline
+            widget: string
+            required: true
+            hint: The small line under the album name. The years are added for you.
+
+          - name: metaDescription
+            label: Description for search and shared links
+            widget: text
+            required: true
+
+          # Set once, at handover, and then left alone — which is why it is not
+          # described in the handbook. It is what lets the build write an
+          # absolute address for the sharing picture; without it a link pasted
+          # into a chat arrives with no picture at all. See SETUP.md 2.5.
+          - name: siteUrl
+            label: The album's web address
+            widget: string
+            required: false
+            pattern:
+              - '^$|^https://[^/]+$'
+              - 'Please give the full address, starting https:// and with no trailing slash.'
+            hint: >
+              e.g. https://vance-album.com — no slash on the end. Your setter-up
+              fills this in; you should not need to change it.
+
+          - name: ogImage
+            label: Picture for shared links
+            widget: image
+            required: false
+            hint: >
+              Shown when someone pastes a link to the album into a message.
+              Leave empty for none.
+
+          - name: themeColor
+            label: Browser bar colour
+            widget: color
+            required: false
+
+          - name: hint
+            label: Opening hint
+            widget: string
+            required: false
+            pattern: ['^.{0,48}$', 'Please keep the hint to 48 characters or fewer.']
+            hint: >
+              Shown once when the album opens, then fades. It tells a first-time
+              visitor the wall can be dragged. Leave empty for none.
+
+          - name: undatedLabel
+            label: Label for undated photographs
+            widget: string
+            required: true
+
+          - name: views
+            label: The two views
+            widget: object
+            collapsed: true
+            fields:
+              - { name: album, label: 'Name of the wall view', widget: string }
+              - { name: chronological, label: 'Name of the year view', widget: string }
+
+          - name: card
+            label: Wording on the frames
+            widget: object
+            collapsed: true
+            fields:
+              - { name: idLabel, label: 'Plate number prefix', widget: string }
+              - name: missingLabel
+                label: 'Shown when a photograph will not load'
+                widget: string
+
+          - name: nav
+            label: Wording for screen readers
+            widget: object
+            collapsed: true
+            fields:
+              - { name: orderAria, label: 'The view switcher', widget: string }
+              - { name: jumpAria, label: 'The year list', widget: string }
+
+          - name: record
+            label: Wording inside an opened photograph
+            widget: object
+            collapsed: true
+            fields:
+              - { name: plateLabel, label: 'Plate number label', widget: string }
+              - { name: detailFragmentLabel, label: 'Label on the floating detail', widget: string }
+              - { name: artifactLabel, label: 'Label on the detail grid', widget: string }
+              - name: quote
+                label: 'Closing quotation'
+                widget: text
+                required: false
+                hint: Shown at the foot of every record. Leave empty for none.
+              - { name: epochLabel, label: 'Tag heading', widget: string }
+              - { name: epochFallback, label: 'Tag heading when there is no tag', widget: string }
+              - { name: cataloguedLabel, label: 'Date heading', widget: string }
+              - { name: refLabel, label: 'Reference heading', widget: string }
+              - { name: refPrefix, label: 'Reference prefix', widget: string }
+              - { name: endLabel, label: 'End of record', widget: string }
+              - { name: closeLabel, label: 'Close button', widget: string }
+              - { name: closeLabelLong, label: 'Close link at the foot', widget: string }
+              - { name: closeAria, label: 'Close button, for screen readers', widget: string }

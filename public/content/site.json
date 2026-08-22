@@ -1,0 +1,38 @@
+{
+  "siteName": "The Vance Album",
+  "shortName": "The Album",
+  "tagline": "Family Photographs",
+  "metaDescription": "Photographs of the Vance family. An endless wall you can wander, or a timeline you can read year by year.",
+  "siteUrl": "",
+  "ogImage": "/archive/the-long-table.jpg",
+  "themeColor": "#F9F6F1",
+  "hint": "Drag to wander",
+  "views": {
+    "album": "Album",
+    "chronological": "By year"
+  },
+  "nav": {
+    "orderAria": "Order the album",
+    "jumpAria": "Jump to a year"
+  },
+  "card": {
+    "idLabel": "ID:",
+    "missingLabel": "Plate Missing"
+  },
+  "record": {
+    "plateLabel": "PLATE NO.",
+    "detailFragmentLabel": "Detail Fragment",
+    "artifactLabel": "Artifact",
+    "quote": "Preservation is a defiance of gravity. Within these archives, the whispers of the past find weight once more.",
+    "epochLabel": "Lineage Epoch",
+    "epochFallback": "Historical Era",
+    "cataloguedLabel": "Catalogued",
+    "refLabel": "Ref Index",
+    "refPrefix": "ARC-",
+    "endLabel": "The Thread Ends",
+    "closeLabel": "Return to Archive",
+    "closeLabelLong": "Return to Eternal Archive",
+    "closeAria": "Close this record and return to the archive"
+  },
+  "undatedLabel": "Undated"
+}

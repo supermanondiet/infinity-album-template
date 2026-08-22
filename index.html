@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>%SITE_siteName%</title>
+    <meta name="description" content="%SITE_metaDescription%" />
+    <meta name="theme-color" content="%SITE_themeColor%" />
+    <link rel="canonical" href="%SITE_canonical%" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="%SITE_siteName%" />
+    <meta property="og:title" content="%SITE_siteName%" />
+    <meta property="og:description" content="%SITE_metaDescription%" />
+    <meta property="og:url" content="%SITE_canonical%" />
+    <meta property="og:image" content="%SITE_ogImage%" />
+    <meta property="og:image:alt" content="%SITE_ogImageAlt%" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+
+    <!--
+      The %SITE_*% placeholders are filled from public/content/site.json at build
+      time by the site-head plugin in vite.config.ts. The head cannot be rendered
+      by React: a crawler, or the chat window someone pastes the link into, reads
+      the served HTML and never runs the script. They also used to be typed out
+      by hand, count and year range included, and were wrong within one edit of
+      the album.
+
+      Two of these keys are not in site.json. `canonical` and `ogImageAlt` are
+      derived by the plugin — one from siteUrl, one from the description — and
+      the sharing picture is made absolute there too. A root-relative og:image is
+      discarded by every scraper there is, which is how an album pasted into a
+      group chat arrived with no picture for as long as it did.
+
+      Any tag left with an empty content or href is stripped by the same plugin,
+      so an album with no sharing picture ships without the tag rather than with
+      a blank one. Do not add a tag here that would be wrong when empty.
+
+      No stylesheet link and no font links.
+
+      Tailwind used to be pulled from cdn.tailwindcss.com: a render-blocking
+      script that shipped a compiler, scanned the DOM and generated the whole
+      stylesheet on the device, on every single visit — which is why it logged
+      its own "should not be used in production" warning. The faces came from
+      Google behind two more blocking requests. Both are built now and imported
+      from index.tsx, so the browser gets one hashed, cached, minified file and
+      the page owes nothing to a third party to draw itself.
+
+      There was also a stylesheet link here pointing at /index.css, a file that
+      never existed in this repository — a 404 on every load. Note that the tag
+      is described rather than written out: Vite scans comments for asset
+      references too, so spelling it literally puts it straight back into the
+      built HTML. Which it did, the first time.
+    -->
+  </head>
+  <body>
+    <div class="grain"></div>
+    <div id="root"></div>
+    <!--
+      The album is a canvas driven entirely by script, so there is no meaningful
+      no-script version of it to fall back to. What there can be is a sentence,
+      because the alternative was a blank cream page that gave a visitor nothing
+      to act on and gave the owner nothing to relay when they were asked why it
+      did not work.
+    -->
+    <noscript>
+      <div class="noscript-notice">
+        <p><strong>%SITE_siteName%</strong></p>
+        <p>
+          This album needs JavaScript to draw its photographs. Please turn it on
+          for this page, or open the album in a different browser.
+        </p>
+      </div>
+    </noscript>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>
