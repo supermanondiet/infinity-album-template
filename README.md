@@ -40,7 +40,8 @@ deploys before it configures and refusing to build would break that order.
 | | |
 |---|---|
 | `public/content/album.json` | The photographs. Written by the CMS. |
-| `public/content/site.json` | Every word that is not a caption. Written by the CMS. |
+| `public/content/site.json` | The album's name, tagline and address. Written by the CMS. |
+| `public/content/wording.json` | The album's own vocabulary — frame labels, button text, screen-reader lines. Set at handover. Written by the CMS. |
 | `public/archive/` | The image files. Uploads land here. |
 | `public/admin/config.yml` | The editor: what an owner may change, and every limit. |
 | `public/_headers` | How long a browser may keep each kind of file. |

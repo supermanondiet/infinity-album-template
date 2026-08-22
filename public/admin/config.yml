@@ -13,6 +13,22 @@
 # ever sold, so it is not a per-client value and should not be touched.
 # ------------------------------------------------------------------------------
 
+# What the owner sees at the top of the editor. Not "Sveltia CMS", which means
+# nothing to them and looks like they have opened the wrong thing.
+app_title: Edit your album
+logo:
+  src: /favicon.svg
+  show_in_header: true
+
+# No preview pane.
+#
+# Sveltia's preview renders the fields; the album is a React app that arranges
+# photographs on a draggable wall, and no preview pane will ever show that. So
+# it was half the screen showing something that was not the album, next to the
+# form that was. The View site link in the header is the real preview.
+editor:
+  preview: false
+
 backend:
   name: github
   repo: OWNER/REPO
@@ -185,17 +201,30 @@ collections:
                     hint: Leave empty to reuse the main photograph's description.
 
   # ---------------------------------------------------------------------------
+  # Two entries over two files, deliberately.
+  #
+  # These were one form of thirty-odd fields, and renaming your own album meant
+  # scrolling past the label a screen reader reads out for the year list. The
+  # owner's five things now sit on their own; everything set once at handover
+  # and never touched again sits behind its own heading, still editable, just
+  # not in the way.
+  #
+  # They are separate FILES rather than two views of one file because a schema
+  # only writes back the fields it declares — two schemas over one site.json
+  # would have each quietly deleted the other half on save.
   - name: site
     label: Words and titles
     files:
       - name: site
-        label: Site
+        label: Album name and words
         file: public/content/site.json
         format: json
+        icon: edit
         description: >
-          The wording used around the album. Nothing here changes the
-          photographs. The year range is worked out from the photographs
-          themselves and cannot be typed in — it can never go stale that way.
+          The five things worth changing, and three your setter-up filled in.
+          Nothing here touches the photographs. The year range under the title
+          is worked out from the photographs themselves and cannot be typed in,
+          so it can never go stale.
         fields:
           - name: siteName
             label: Album name
@@ -222,10 +251,20 @@ collections:
             widget: text
             required: true
 
-          # Set once, at handover, and then left alone — which is why it is not
-          # described in the handbook. It is what lets the build write an
-          # absolute address for the sharing picture; without it a link pasted
-          # into a chat arrives with no picture at all. See SETUP.md 2.5.
+          - name: hint
+            label: Opening hint
+            widget: string
+            required: false
+            pattern: ['^.{0,48}$', 'Please keep the hint to 48 characters or fewer.']
+            hint: >
+              Shown once when the album opens, then fades. It tells a first-time
+              visitor the wall can be dragged. Leave empty for none.
+
+          # The three below are set at handover and then left alone, which is why
+          # none of them is described in the handbook. They stay on this screen
+          # rather than moving to Advanced because siteUrl in particular has to be
+          # findable — a wrong one is what makes shared links arrive with no
+          # picture, and that is a support call, not a curiosity.
           - name: siteUrl
             label: The album's web address
             widget: string
@@ -250,15 +289,18 @@ collections:
             widget: color
             required: false
 
-          - name: hint
-            label: Opening hint
-            widget: string
-            required: false
-            pattern: ['^.{0,48}$', 'Please keep the hint to 48 characters or fewer.']
-            hint: >
-              Shown once when the album opens, then fades. It tells a first-time
-              visitor the wall can be dragged. Leave empty for none.
-
+      # -----------------------------------------------------------------------
+      - name: wording
+        label: Advanced — set at handover
+        file: public/content/wording.json
+        format: json
+        icon: settings
+        description: >
+          The album's own vocabulary: what the frames are labelled, what the
+          close button says, what a screen reader reads out. Set once when the
+          album is handed over, then left alone. Nothing here is wrong as it
+          stands — you do not need to open this.
+        fields:
           - name: undatedLabel
             label: Label for undated photographs
             widget: string

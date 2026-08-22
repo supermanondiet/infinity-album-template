@@ -216,14 +216,34 @@ export const loadAlbum = async (): Promise<AlbumLoad> => {
  */
 export const loadSite = async (): Promise<SiteCopy> => {
   try {
-    const raw = (await fetchJson('/content/site.json')) as any;
+    /**
+     * Two files, one shape.
+     *
+     * site.json is the handful of things an owner actually changes — the
+     * album's name, its tagline, the line under the title. wording.json is the
+     * label on the close button and what a screen reader says about the year
+     * list: set once at handover, then never again. They are separate files so
+     * that the editor can put the second one behind its own heading instead of
+     * making somebody scroll past thirty of them to rename their album.
+     *
+     * wording.json is read second but merged first, so that an album made
+     * before the split — where every key still lives in site.json — keeps
+     * working untouched.
+     */
+    const [raw, wording] = await Promise.all([
+      fetchJson('/content/site.json').catch(() => ({})) as Promise<any>,
+      fetchJson('/content/wording.json').catch(() => ({})) as Promise<any>,
+    ]);
+
+    const merged = { ...raw, ...wording };
+
     return {
       ...DEFAULT_SITE,
-      ...raw,
-      views: { ...DEFAULT_SITE.views, ...raw?.views },
-      nav: { ...DEFAULT_SITE.nav, ...raw?.nav },
-      card: { ...DEFAULT_SITE.card, ...raw?.card },
-      record: { ...DEFAULT_SITE.record, ...raw?.record },
+      ...merged,
+      views: { ...DEFAULT_SITE.views, ...raw?.views, ...wording?.views },
+      nav: { ...DEFAULT_SITE.nav, ...raw?.nav, ...wording?.nav },
+      card: { ...DEFAULT_SITE.card, ...raw?.card, ...wording?.card },
+      record: { ...DEFAULT_SITE.record, ...raw?.record, ...wording?.record },
     };
   } catch (err) {
     console.error('[site] copy could not be read; using defaults.', err);
