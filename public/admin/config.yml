@@ -5,10 +5,12 @@
 # corresponds to something in the layout that has a real floor or ceiling, noted
 # against the field it constrains.
 #
-# --- SET THESE THREE PER CLIENT -----------------------------------------------
+# --- SET THESE TWO PER CLIENT -------------------------------------------------
 #   backend.repo      the client's own GitHub repository
-#   backend.base_url  the shared OAuth worker (same for every client)
 #   site_url          the client's live domain
+#
+# backend.base_url is already filled in below and is the same for every album
+# ever sold, so it is not a per-client value and should not be touched.
 # ------------------------------------------------------------------------------
 
 backend:
@@ -19,7 +21,7 @@ backend:
   # you sell. The client's domain goes in its ALLOWED_DOMAINS. Without this the
   # editor falls back to asking for a personal access token, which is not
   # something to put in front of somebody who does not write software.
-  base_url: https://sveltia-cms-auth.YOUR-SUBDOMAIN.workers.dev
+  base_url: https://sveltia-cms-auth.infinity-album-huy.workers.dev
 
 site_url: https://example.com
 display_url: https://example.com
